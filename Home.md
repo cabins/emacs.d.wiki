@@ -162,7 +162,8 @@
   (cabins--load-theme))
 
 (add-hook 'after-init-hook #'cabins--reset-ui)
-(add-hook 'window-configuration-change-hook #'cabins--load-theme)
+;; 下面的调用慎用，可能会有性能问题
+;; (add-hook 'window-configuration-change-hook #'cabins--load-theme)
 (when (daemonp)
   (add-hook 'after-make-frame-functions
 	    (lambda (frame) (with-selected-frame frame
